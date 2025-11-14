@@ -257,7 +257,7 @@ def cleanup():
 def main(argv):
     print("VS Offline installer")
     try:
-        opts, args = getopt.getopt(argv,"hcw:v:l:p:", ["help", "location", "version", "preview"])
+        opts, args = getopt.getopt(argv,"hcsw:v:l:p:", ["help", "location", "version", "preview", "stable"])
     except getopt.GetoptError:
         help()
         sys.exit(2)
@@ -277,6 +277,8 @@ def main(argv):
             version = arg
         elif opt == '-w' or opt == "--preview":
             channel = "pre"    
+        elif opt == '-s' or opt == "--stable":
+            channel = "stable"    
         elif opt == '-l' or opt == "--location":
             location = arg
         elif opt == '-p':
